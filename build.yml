@@ -1,0 +1,19 @@
+name: Build ClaneDrumk1 VST3
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --config Release --target ClaneDrumk1_VST3
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaneDrumk1-VST3-windows
+          path: build/ClaneDrumk1_artefacts/Release/VST3/ClaneDrumk1.vst3
+          if-no-files-found: error
